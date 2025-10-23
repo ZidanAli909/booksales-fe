@@ -58,6 +58,7 @@ export default function BookCreate() {
         payload.append(key, formData[key]);
       }
       await createBook(payload);
+      alert("A new book has been created successfully!");
       navigate("/admin/books");
     } catch (error) {
       console.log(error);

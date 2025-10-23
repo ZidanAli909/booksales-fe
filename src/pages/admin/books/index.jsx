@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { getBooks } from "../../../_services/books";
 import { getGenres } from "../../../_services/genres";
-import { Link } from "react-router-dom";
 import { getAuthors } from "../../../_services/authors";
+import { Link } from "react-router-dom";
 
 export default function AdminBooks() {
   const [books, setBooks] = useState([]);
@@ -94,7 +94,7 @@ export default function AdminBooks() {
                     d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
                   />
                 </svg>
-                Add product
+                Add a book
               </Link>
             </div>
           </div>
@@ -118,6 +118,9 @@ export default function AdminBooks() {
                     Author
                   </th>
                   <th scope="col" className="px-4 py-3">
+                    Cover Photo
+                  </th>
+                  <th scope="col" className="px-4 py-3">
                     <span className="sr-only">Actions</span>
                   </th>
                 </tr>
@@ -135,10 +138,9 @@ export default function AdminBooks() {
                       </th>
                       <td className="px-4 py-3">{book.price}</td>
                       <td className="px-4 py-3">{book.stock}</td>
-                      <td className="px-4 py-3">
-                        {getGenreName(book.genre_id)}
-                      </td>
+                      <td className="px-4 py-3">{getGenreName(book.genre_id)}</td>
                       <td className="px-4 py-3">{getAuthorName(book.author_id)}</td>
+                      <td className="px-4 py-3">{book.cover_photo}</td>
                       <td className="px-4 py-3 flex items-center justify-end relative">
                         <button
                           id={`dropdown-button-${book.id}`}
