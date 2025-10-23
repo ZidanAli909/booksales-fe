@@ -31,7 +31,11 @@ export default function AuthorCreate() {
         e.preventDefault();
         
         try {
-            await createAuthor(formData);
+            const payload = new FormData();
+            for (const key in formData) {
+                payload.append(key, formData[key]);
+            }
+            await createAuthor(payload);
             alert("A new author has been created successfully!");
             navigate("/admin/authors");
         } catch (error) {
