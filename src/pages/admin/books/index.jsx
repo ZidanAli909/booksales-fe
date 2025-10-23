@@ -23,7 +23,7 @@ export default function AdminBooks() {
       setAuthors(authorsData)
     }
     fetchData()
-  }, [])
+  }, []);
   // console.log(books) // Test the data's existance
 
   const getGenreName = (id) => {
