@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 
 export default function AdminLayout() {
   return (
@@ -110,12 +110,9 @@ export default function AdminLayout() {
                   aria-labelledby="dropdown"
                 >
                   <li>
-                    <a
-                      href="#"
-                      className="block py-2 px-4 text-sm hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                    >
+                    <Link to={"#"} className="block py-2 px-4 text-sm hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
                       Sign out
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -133,8 +130,7 @@ export default function AdminLayout() {
           <div className="overflow-y-auto py-5 px-3 h-full bg-white dark:bg-gray-800">
             <ul className="space-y-2">
               <li>
-                <a
-                  href="admin"
+                <Link to={"/admin"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
                 >
                   <svg
@@ -148,11 +144,11 @@ export default function AdminLayout() {
                     <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
                   </svg>
                   <span className="ml-3">Overview</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/admin/users"
+                <Link
+                  to={"/admin/users"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
@@ -170,11 +166,11 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Users</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/admin/authors"
+                <Link
+                  to={"/admin/authors"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
@@ -192,11 +188,11 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Authors</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/admin/genres"
+                <Link
+                  to={"/admin/genres"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
@@ -214,14 +210,14 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Genres</span>
-                </a>
+                </Link>
               </li>
             </ul>
 
             <ul className="pt-5 mt-5 space-y-2 borderT border-gray-200 dark:border-gray-700">
               <li>
-                <a
-                  href="/admin/books"
+                <Link
+                  to={"/admin/books"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
@@ -239,11 +235,11 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Books</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/admin/transactions"
+                <Link
+                  to={"/admin/transactions"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
@@ -260,11 +256,11 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Transaction</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  to={"#"}
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
@@ -281,7 +277,7 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Help</span>
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
