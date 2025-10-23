@@ -10,7 +10,7 @@ export const createGenre = async (data) => {
         const response = await api.post("/genres", data)
         return response
     } catch (error) {
-        console.log(error);
+        console.log(error)
         throw error
     }
 }

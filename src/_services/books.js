@@ -10,7 +10,7 @@ export const createBook = async (data) => {
         const response = await api.post("/books", data)
         return response
     } catch (error) {
-        console.log(error);
+        console.log(error)
         throw error
     }
 }

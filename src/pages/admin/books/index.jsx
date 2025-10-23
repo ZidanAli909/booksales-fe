@@ -1,21 +1,26 @@
 import { useEffect, useState } from "react";
 import { getBooks } from "../../../_services/books";
 import { getGenres } from "../../../_services/genres";
+import { Link } from "react-router-dom";
+import { getAuthors } from "../../../_services/authors";
 
 export default function AdminBooks() {
   const [books, setBooks] = useState([]);
   const [genres, setGenres] = useState([]);
+  const [authors, setAuthors] = useState([]);
 
   const [openDropdownId, setOpenDropdownId] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const [booksData, genresData] = await Promise.all([
+      const [booksData, genresData, authorsData] = await Promise.all([
         getBooks(),
-        getGenres()
+        getGenres(),
+        getAuthors()
       ])
       setBooks(booksData)
       setGenres(genresData)
+      setAuthors(authorsData)
     }
     fetchData()
   }, [])
@@ -24,6 +29,11 @@ export default function AdminBooks() {
   const getGenreName = (id) => {
     const genre = genres.find((genre) => genre.id === id)
     return genre ? genre.name : "Unknown"
+  }
+
+  const getAuthorName = (id) => {
+    const author = authors.find((author) => author.id === id)
+    return author ? author.name : "Unknown"
   }
 
   const toggleDropdown = (id) => {
@@ -67,8 +77,8 @@ export default function AdminBooks() {
               </form>
             </div>
             <div className="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
-              <button
-                type="button"
+              <Link
+                to={"/admin/books/create"}
                 className="flex items-center justify-center text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-indigo-600 dark:hover:bg-indigo-700 focus:outline-none dark:focus:ring-indigo-800"
               >
                 <svg
@@ -85,7 +95,7 @@ export default function AdminBooks() {
                   />
                 </svg>
                 Add product
-              </button>
+              </Link>
             </div>
           </div>
           <div className="overflow-x-auto">
@@ -128,7 +138,7 @@ export default function AdminBooks() {
                       <td className="px-4 py-3">
                         {getGenreName(book.genre_id)}
                       </td>
-                      <td className="px-4 py-3">{book.author_id}</td>
+                      <td className="px-4 py-3">{getAuthorName(book.author_id)}</td>
                       <td className="px-4 py-3 flex items-center justify-end relative">
                         <button
                           id={`dropdown-button-${book.id}`}
@@ -158,21 +168,20 @@ export default function AdminBooks() {
                               aria-labelledby={`dropdown-button-${book.id}`}
                             >
                               <li>
-                                <a
-                                  href="#"
+                                <Link to={`/admin/books/edit/${book.id}`}
                                   className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                                 >
                                   Edit
-                                </a>
+                                </Link>
                               </li>
                             </ul>
                             <div className="py-1">
-                              <a
-                                href="#"
+                              <button
                                 className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                //onClick
                               >
                                 Delete
-                              </a>
+                              </button>
                             </div>
                           </div>
                         )}
