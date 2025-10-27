@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../../_services/auth";
+import { login, useDecodeToken } from "../../_services/auth";
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -10,6 +10,9 @@ export default function Login() {
 
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  const token = localStorage.getItem("accessToken");
+  const decodedData = useDecodeToken(token);
 
   const navigate = useNavigate();
 
@@ -42,6 +45,15 @@ export default function Login() {
       setLoading(false);
     }
   };
+
+  console.log(decodedData);
+  
+
+  useEffect(() => {
+    if (token && decodedData && decodedData.success) {
+      navigate("/admin");
+    }
+  }, [token, decodedData, navigate]);
   
   return (
     <>

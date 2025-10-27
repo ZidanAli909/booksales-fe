@@ -1,6 +1,25 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Links, Outlet, useNavigate } from "react-router-dom";
+import { useDecodeToken } from "../_services/auth";
+import { useEffect } from "react";
 
 export default function AdminLayout() {
+  const token = localStorage.getItem("accessToken");
+  const decodedData = useDecodeToken(token);
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!token || !decodedData || !decodedData.success) {
+      navigate("/login");
+    }
+
+    const role = userInfo.role;
+    if (role !== "admin" || !role) {
+      navigate("/");
+    }
+  }, [token, decodedData, navigate]);
+
   return (
     <>
       <div className="antialiased bg-gray-50 dark:bg-gray-900">
@@ -77,6 +96,10 @@ export default function AdminLayout() {
                   ></path>
                 </svg>
               </button>
+
+              <Link to={""} className="text-gray-800 dark:text-white hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800">
+                {userInfo.name}
+              </Link>
 
               <button
                 type="button"
@@ -277,6 +300,14 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Help</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to={""}
+                  className="flex items-center p-2 text-base font-medium text-white rounded-lg transition duration-75 bg-red-700 hover:bg-gray-100 group"
+                >
+                  <span className="ml-3">Log out</span>
                 </Link>
               </li>
             </ul>
