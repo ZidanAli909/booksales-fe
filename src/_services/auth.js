@@ -26,6 +26,16 @@ export const logout = async ({ token }) => {
     }
 }
 
+export const register = async ({ name, email, password }) => {
+    try {
+        const { data } = await api.post("/register", { name, email, password })
+        return data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
 export const useDecodeToken = (token) => {
     const { decodedToken, isExpired } = useJwt(token);
 
@@ -37,7 +47,6 @@ export const useDecodeToken = (token) => {
                 data: null
             }
         }
-
         return {
             success: true,
             message: "Token valid",

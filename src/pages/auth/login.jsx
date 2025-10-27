@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { login, useDecodeToken } from "../../_services/auth";
 
 export default function Login() {
+  const [searchParams] = useSearchParams();
+  const paramSignUpRedirect = searchParams.get("signUpRedirect");
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -40,8 +43,7 @@ export default function Login() {
       return navigate(returnPage);
     } catch (error) {
       setError(error?.response?.data?.message);
-    }
-    finally {
+    } finally {
       setLoading(false);
     }
   };
@@ -62,7 +64,10 @@ export default function Login() {
               <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
                 Sign in to your account
               </h1>
-              {error && (
+              { paramSignUpRedirect &&
+                <div className="text-gray-900 dark:text-white text-sm">You have registered in! Please sign in to continue.</div>
+              }
+              { error && (
                 <div className="text-red-500 text-sm">{error}</div>
               )}
               <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit}>
