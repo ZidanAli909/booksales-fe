@@ -1,5 +1,5 @@
-import { Link, Links, Outlet, useNavigate } from "react-router-dom";
-import { useDecodeToken } from "../_services/auth";
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { logout, useDecodeToken } from "../_services/auth";
 import { useEffect } from "react";
 
 export default function AdminLayout() {
@@ -19,6 +19,14 @@ export default function AdminLayout() {
       navigate("/");
     }
   }, [token, decodedData, navigate]);
+
+  const handleLogout = async () => {
+    if (token) {
+      await logout({ token });
+      localStorage.removeItem("userInfo");
+      navigate("/login");
+    }
+  };
 
   return (
     <>
@@ -303,12 +311,12 @@ export default function AdminLayout() {
                 </Link>
               </li>
               <li>
-                <Link
-                  to={""}
+                <button
+                  onClick={handleLogout}
                   className="flex items-center p-2 text-base font-medium text-white rounded-lg transition duration-75 bg-red-700 hover:bg-gray-100 group"
                 >
                   <span className="ml-3">Log out</span>
-                </Link>
+                </button>
               </li>
             </ul>
           </div>

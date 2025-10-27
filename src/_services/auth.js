@@ -11,6 +11,21 @@ export const login = async ({ email, password }) => {
     }
 }
 
+export const logout = async ({ token }) => {
+    try {
+        const { data } = await api.post("/logout", { token }, { 
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem("accessToken")}`
+            }
+         })
+         localStorage.removeItem("accessToken", "userInfo");         
+         return data
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
 export const useDecodeToken = (token) => {
     const { decodedToken, isExpired } = useJwt(token);
 
