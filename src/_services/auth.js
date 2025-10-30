@@ -37,26 +37,9 @@ export const register = async ({ name, email, password }) => {
 }
 
 export const useDecodeToken = (token) => {
-    const { decodedToken, isExpired } = useJwt(token);
-
-    try {
-        if (isExpired) {
-            return {
-                success: false,
-                message: "Token expired",
-                data: null
-            }
-        }
-        return {
-            success: true,
-            message: "Token valid",
-            data: decodedToken
-        }
-    } catch (error) {
-        return {
-            success: false,
-            message: error.message,
-            data: null
-        }
-    }
+    const validToken = (typeof token === 'string' && token.length > 0) ? token : null; // Token = null jika invalid
+    
+    const { decodedToken, isExpired } = useJwt(validToken);
+    // Try-catch dihapus karena react-jwt sudah ada in-built error state
+    return { decodedToken, isExpired };
 }

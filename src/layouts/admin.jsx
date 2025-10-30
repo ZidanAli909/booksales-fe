@@ -1,24 +1,11 @@
 import { Link, Outlet, useNavigate } from "react-router-dom";
-import { logout, useDecodeToken } from "../_services/auth";
-import { useEffect } from "react";
+import { logout } from "../_services/auth";
 
 export default function AdminLayout() {
   const token = localStorage.getItem("accessToken");
-  const decodedData = useDecodeToken(token);
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!token || !decodedData || !decodedData.success) {
-      navigate("/login");
-    }
-
-    const role = userInfo.role;
-    if (role !== "admin" || !role) {
-      navigate("/");
-    }
-  }, [token, decodedData, navigate]);
 
   const handleLogout = async () => {
     if (token) {

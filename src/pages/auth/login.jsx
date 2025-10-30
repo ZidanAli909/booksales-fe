@@ -15,7 +15,9 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
 
   const token = localStorage.getItem("accessToken");
-  const decodedData = useDecodeToken(token);
+  const { decodedToken, isExpired } = useDecodeToken(token);
+
+  const isAuthenticated = token && decodedToken && !isExpired;
 
   const navigate = useNavigate();
 
@@ -40,7 +42,7 @@ export default function Login() {
       localStorage.setItem("userInfo", JSON.stringify(response.user));
 
       const returnPage = (response.user.role === "admin") ? "/admin" : "/";
-      return navigate(returnPage);
+      return navigate(returnPage, { replace: true });
     } catch (error) {
       setError(error?.response?.data?.message);
     } finally {
@@ -50,10 +52,17 @@ export default function Login() {
   // console.log(decodedData);
   
   useEffect(() => {
-    if (token && decodedData && decodedData.success) {
-      navigate("/admin");
+    if (isAuthenticated) {
+      const userInfo = JSON.parse(localStorage.getItem('userInfo'));
+      const userRole = userInfo?.role;
+      const homePage = (userRole === "admin") ? "/admin" : "/";
+      navigate(homePage, { replace: true });
     }
-  }, [token, decodedData, navigate]);
+  }, [isAuthenticated, navigate]);
+
+  if (isAuthenticated) {
+    return <div>Mengalihkan...</div>; // Tampilkan loading saat useEffect bekerja
+  }
   
   return (
     <>
